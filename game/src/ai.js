@@ -8,8 +8,8 @@ function scorePlaySet(cards, state, rivalProfile) {
   let healSum = 0;
   let shieldSum = 0;
   for (const card of cards) {
-    weightSum += card.weight * rivalProfile.ironBias;
-    damageSum += card.damage * rivalProfile.sparkBias;
+    weightSum += card.weight * rivalProfile.strongmanBias;
+    damageSum += card.damage * rivalProfile.cannonBias;
     healSum += card.heal;
     shieldSum += card.shield;
   }

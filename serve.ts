@@ -54,5 +54,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`COUNTERWEIGHT game/ serving on http://localhost:${port}`);
+  console.log(`SEESAW SHOWDOWN game/ serving on http://localhost:${port}`);
 });

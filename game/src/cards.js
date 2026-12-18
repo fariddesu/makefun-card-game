@@ -1,92 +1,95 @@
-// Card catalog, suit definitions, rival profiles, and deterministic PRNG for COUNTERWEIGHT.
+// Card catalog, circus suit definitions, rival profiles, and deterministic PRNG for SEESAW SHOWDOWN.
 
 export const SUITS = {
-  iron: {
-    id: 'iron',
-    label: 'IRON',
-    color: '#D9381E',
-    tint: '#FDECE8',
-    shape: 'square',
-    role: 'Heavy Scale Shift',
+  strongman: {
+    id: 'strongman',
+    label: 'STRONGMAN',
+    color: '#D62828',
+    tint: '#FDEAEA',
+    shape: 'barbell',
+    role: 'Heavy Tilt Weight',
   },
-  spark: {
-    id: 'spark',
-    label: 'SPARK',
-    color: '#C88A12',
-    tint: '#FDF5DF',
-    shape: 'bolt',
-    role: 'Direct Strike & Shift',
+  cannon: {
+    id: 'cannon',
+    label: 'CANNON',
+    color: '#D9820B',
+    tint: '#FEF4DC',
+    shape: 'cannon',
+    role: 'Direct Blast & Tilt',
   },
-  valve: {
-    id: 'valve',
-    label: 'VALVE',
-    color: '#1B56C6',
-    tint: '#E8F0FD',
-    shape: 'ring',
+  net: {
+    id: 'net',
+    label: 'SAFETY NET',
+    color: '#0F8B8D',
+    tint: '#E4F7F7',
+    shape: 'net',
     role: 'Heal & Brace',
   },
 };
 
-// 24 distinct weighted cards (8 per suit) with 1 ACT or 2 ACT cost.
+// 24 distinct weighted circus cards (8 per suit) — exact same stats & costs as v1.
 export const CARD_CATALOG = [
-  // IRON (8 cards) — Heavy scale pushers, dangerous to pass!
-  { id: 'ir-1', name: 'Rivet', suit: 'iron', cost: 1, weight: 2, damage: 1, heal: 0, shield: 0 },
-  { id: 'ir-2', name: 'Ingot', suit: 'iron', cost: 1, weight: 3, damage: 0, heal: 0, shield: 0 },
-  { id: 'ir-3', name: 'Piston', suit: 'iron', cost: 1, weight: 2, damage: 2, heal: 0, shield: 0 },
-  { id: 'ir-4', name: 'Plummet', suit: 'iron', cost: 1, weight: 3, damage: 1, heal: 0, shield: 0 },
-  { id: 'ir-5', name: 'Counterbar', suit: 'iron', cost: 1, weight: 2, damage: 0, heal: 0, shield: 2 },
-  { id: 'ir-6', name: 'Flywheel', suit: 'iron', cost: 2, weight: 4, damage: 2, heal: 0, shield: 0 },
-  { id: 'ir-7', name: 'Anvil', suit: 'iron', cost: 2, weight: 3, damage: 3, heal: 0, shield: 0 },
-  { id: 'ir-8', name: 'Deadweight', suit: 'iron', cost: 2, weight: 5, damage: 0, heal: 0, shield: 0 },
+  // STRONGMAN (8 cards) — Heavy seesaw tilt pushers, dangerous to pass!
+  { id: 'ir-1', name: 'Kettlebell', suit: 'strongman', cost: 1, weight: 2, damage: 1, heal: 0, shield: 0 },
+  { id: 'ir-2', name: 'Iron Barbell', suit: 'strongman', cost: 1, weight: 3, damage: 0, heal: 0, shield: 0 },
+  { id: 'ir-3', name: 'Bicep Slam', suit: 'strongman', cost: 1, weight: 2, damage: 2, heal: 0, shield: 0 },
+  { id: 'ir-4', name: 'Dumbbell Drop', suit: 'strongman', cost: 1, weight: 3, damage: 1, heal: 0, shield: 0 },
+  { id: 'ir-5', name: 'Strong Stance', suit: 'strongman', cost: 1, weight: 2, damage: 0, heal: 0, shield: 2 },
+  { id: 'ir-6', name: 'Heavy Lift', suit: 'strongman', cost: 2, weight: 4, damage: 2, heal: 0, shield: 0 },
+  { id: 'ir-7', name: 'Jumbo Barbell', suit: 'strongman', cost: 2, weight: 3, damage: 3, heal: 0, shield: 0 },
+  { id: 'ir-8', name: 'Titan Weight', suit: 'strongman', cost: 2, weight: 5, damage: 0, heal: 0, shield: 0 },
 
-  // SPARK (8 cards) — Fast direct HP pressure + moderate scale tilt
-  { id: 'sp-1', name: 'Relay', suit: 'spark', cost: 1, weight: 1, damage: 2, heal: 0, shield: 0 },
-  { id: 'sp-2', name: 'Snapper', suit: 'spark', cost: 1, weight: 1, damage: 3, heal: 0, shield: 0 },
-  { id: 'sp-3', name: 'Arc Coil', suit: 'spark', cost: 1, weight: 2, damage: 3, heal: 0, shield: 0 },
-  { id: 'sp-4', name: 'Fuse', suit: 'spark', cost: 1, weight: 2, damage: 2, heal: 0, shield: 0 },
-  { id: 'sp-5', name: 'Sparkplug', suit: 'spark', cost: 1, weight: 1, damage: 2, heal: 1, shield: 0 },
-  { id: 'sp-6', name: 'Tripwire', suit: 'spark', cost: 1, weight: 0, damage: 4, heal: 0, shield: 0 },
-  { id: 'sp-7', name: 'Capacitor', suit: 'spark', cost: 2, weight: 2, damage: 5, heal: 0, shield: 0 },
-  { id: 'sp-8', name: 'Dynamo', suit: 'spark', cost: 2, weight: 3, damage: 4, heal: 0, shield: 0 },
+  // CANNON (8 cards) — Direct HP blasts + seesaw tilt
+  { id: 'sp-1', name: 'Pop Shot', suit: 'cannon', cost: 1, weight: 1, damage: 2, heal: 0, shield: 0 },
+  { id: 'sp-2', name: 'Fuse Blast', suit: 'cannon', cost: 1, weight: 1, damage: 3, heal: 0, shield: 0 },
+  { id: 'sp-3', name: 'Brass Cannon', suit: 'cannon', cost: 1, weight: 2, damage: 3, heal: 0, shield: 0 },
+  { id: 'sp-4', name: 'Confetti Boom', suit: 'cannon', cost: 1, weight: 2, damage: 2, heal: 0, shield: 0 },
+  { id: 'sp-5', name: 'Showstopper', suit: 'cannon', cost: 1, weight: 1, damage: 2, heal: 1, shield: 0 },
+  { id: 'sp-6', name: 'Trick Shot', suit: 'cannon', cost: 1, weight: 0, damage: 4, heal: 0, shield: 0 },
+  { id: 'sp-7', name: 'Mega Salvo', suit: 'cannon', cost: 2, weight: 2, damage: 5, heal: 0, shield: 0 },
+  { id: 'sp-8', name: 'Grand Finale', suit: 'cannon', cost: 2, weight: 3, damage: 4, heal: 0, shield: 0 },
 
-  // VALVE (8 cards) — Sustain, shield, and controlled counter-weight
-  { id: 'va-1', name: 'Gasket', suit: 'valve', cost: 1, weight: 1, damage: 0, heal: 2, shield: 1 },
-  { id: 'va-2', name: 'Latch', suit: 'valve', cost: 1, weight: 1, damage: 1, heal: 0, shield: 3 },
-  { id: 'va-3', name: 'Bleeder', suit: 'valve', cost: 1, weight: 2, damage: 0, heal: 2, shield: 0 },
-  { id: 'va-4', name: 'Gauge', suit: 'valve', cost: 1, weight: 1, damage: 1, heal: 2, shield: 0 },
-  { id: 'va-5', name: 'Damper', suit: 'valve', cost: 1, weight: 0, damage: 0, heal: 2, shield: 3 },
-  { id: 'va-6', name: 'Spring', suit: 'valve', cost: 1, weight: 2, damage: 0, heal: 1, shield: 2 },
-  { id: 'va-7', name: 'Baffle', suit: 'valve', cost: 2, weight: 2, damage: 0, heal: 4, shield: 3 },
-  { id: 'va-8', name: 'Governor', suit: 'valve', cost: 2, weight: 3, damage: 1, heal: 3, shield: 2 },
+  // SAFETY NET (8 cards) — Sustain, shield, and controlled counter-tilt
+  { id: 'va-1', name: 'Rope Catch', suit: 'net', cost: 1, weight: 1, damage: 0, heal: 2, shield: 1 },
+  { id: 'va-2', name: 'Trapeze Bar', suit: 'net', cost: 1, weight: 1, damage: 1, heal: 0, shield: 3 },
+  { id: 'va-3', name: 'Tumble Roll', suit: 'net', cost: 1, weight: 2, damage: 0, heal: 2, shield: 0 },
+  { id: 'va-4', name: 'Springboard', suit: 'net', cost: 1, weight: 1, damage: 1, heal: 2, shield: 0 },
+  { id: 'va-5', name: 'Safety Mesh', suit: 'net', cost: 1, weight: 0, damage: 0, heal: 2, shield: 3 },
+  { id: 'va-6', name: 'Vault Pad', suit: 'net', cost: 1, weight: 2, damage: 0, heal: 1, shield: 2 },
+  { id: 'va-7', name: 'Big-Top Net', suit: 'net', cost: 2, weight: 2, damage: 0, heal: 4, shield: 3 },
+  { id: 'va-8', name: 'Spotter Crew', suit: 'net', cost: 2, weight: 3, damage: 1, heal: 3, shield: 2 },
 ];
 
 export const RIVALS = [
   {
     index: 1,
-    name: 'Brass Apprentice',
-    title: 'Rival 1/3 · Heavy Iron Learner',
+    id: 'clown',
+    name: 'Rookie Clown',
+    title: 'Rival 1/3 · Heavy Strongman Act',
     maxHp: 20,
     startScale: 0,
-    ironBias: 1.3,
-    sparkBias: 0.9,
+    strongmanBias: 1.3,
+    cannonBias: 0.9,
   },
   {
     index: 2,
-    name: 'Clockmaker',
-    title: 'Rival 2/3 · Precision Striker',
+    id: 'ringmaster',
+    name: 'Ringmaster',
+    title: 'Rival 2/3 · Cannon Tactician',
     maxHp: 20,
     startScale: -1,
-    ironBias: 1.1,
-    sparkBias: 1.35,
+    strongmanBias: 1.1,
+    cannonBias: 1.35,
   },
   {
     index: 3,
-    name: 'Grand Assayer',
-    title: 'Rival 3/3 · Master of Counterweights',
+    id: 'trapeze',
+    name: 'Flying Trapeze Ace',
+    title: 'Rival 3/3 · Big-Top Champion',
     maxHp: 20,
     startScale: -2,
-    ironBias: 1.35,
-    sparkBias: 1.35,
+    strongmanBias: 1.35,
+    cannonBias: 1.35,
   },
 ];
 

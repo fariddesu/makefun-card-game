@@ -63,7 +63,7 @@ export function createMatch(rivalIndex = 0, carryScore = 0, seed = 7) {
     rivalHand,
     stagedIndices: [],
     rivalTelegraphIndex: 0,
-    lastLog: `${rival.name} steps to the brass scale. Stage 1-2 cards; unplayed cards pass to Rival!`,
+    lastLog: `${rival.name} leaps onto the Big-Top seesaw! Stage 1-2 cards; unplayed cards pass to Rival!`,
     endReason: '',
     passedCountLastTurn: 0,
   };
@@ -115,10 +115,10 @@ export function previewStagedOutcome(state) {
     if (stagedCards[0].suit === stagedCards[1].suit) {
       weight += 1;
       shield += 1;
-      comboLabel = 'MATCH BONUS: +1 Scale, +1 Shield';
+      comboLabel = 'ACT MATCH: +1 Tilt, +1 Shield';
     } else {
       damage += 2;
-      comboLabel = 'DUAL SUIT: +2 Bonus DMG';
+      comboLabel = 'DOUBLE ACT: +2 Bonus DMG';
     }
   }
   const projectedScale = Math.max(-SCALE_LIMIT, Math.min(SCALE_LIMIT, state.scale + weight));
@@ -167,7 +167,7 @@ export function resolveTurn(state) {
 
   // Check immediate win before Rival acts
   if (state.scale >= SCALE_LIMIT || state.rivalHp <= 0) {
-    return finishRivalVictory(state, state.scale >= SCALE_LIMIT ? 'SCALE COLLAPSED (+10/10)' : 'RIVAL HP DEPLETED (0/20)');
+    return finishRivalVictory(state, state.scale >= SCALE_LIMIT ? 'RIVAL LAUNCHED (+10/10)' : 'RIVAL HP DEPLETED (0/20)');
   }
 
   // 2. Apply Rival cards
@@ -209,8 +209,8 @@ export function resolveTurn(state) {
 
   if (state.scale <= -SCALE_LIMIT || state.playerHp <= 0) {
     state.phase = 'loss';
-    state.endReason = state.scale <= -SCALE_LIMIT ? 'TIPPED OUT (-10/10)' : 'PLAYER HP DEPLETED (0/20)';
-    state.lastLog = `${state.rival.name} played ${rivalPlayed.map((c) => c.name).join(' + ')} and broke your side!`;
+    state.endReason = state.scale <= -SCALE_LIMIT ? 'YOU LAUNCHED (-10/10)' : 'PLAYER HP DEPLETED (0/20)';
+    state.lastLog = `${state.rival.name} played ${rivalPlayed.map((c) => c.name).join(' + ')} and launched you off the plank!`;
     state.stagedIndices = [];
     return state;
   }
@@ -231,7 +231,7 @@ export function resolveTurn(state) {
 
   const pNames = playerPlayed.map((c) => c.name).join(' + ');
   const rNames = rivalPlayed.map((c) => c.name).join(' + ');
-  state.lastLog = `You played ${pNames}; ${playerKept.length} unplayed passed to Rival. Rival played ${rNames} (${dmgToPlayer} dmg, -${rWeight} scale).`;
+  state.lastLog = `You played ${pNames}; ${playerKept.length} unplayed passed to Rival. Rival played ${rNames} (${dmgToPlayer} dmg, -${rWeight} tilt).`;
   return state;
 }
 
@@ -292,8 +292,8 @@ export function createShotPreset(shot, seed = 7) {
     state.rivalHand[0].passedFrom = 'player';
     state.rivalHand[2].passedFrom = 'player';
     state.rivalTelegraphIndex = 3;
-    state.stagedIndices = [0]; // Staged Anvil (+3 -> +10 Collapse!)
-    state.lastLog = 'Staged Anvil (+3 Scale): Scale hits +10 COLLAPSE! Remaining 3 cards pass to Clockmaker.';
+    state.stagedIndices = [0]; // Staged Jumbo Barbell (+3 -> +10 Rival Launched!)
+    state.lastLog = 'Staged Jumbo Barbell (+3 Tilt): Tilt hits +10 RIVAL LAUNCHED! Remaining 3 cards pass to Ringmaster.';
     return state;
   }
 
@@ -305,8 +305,8 @@ export function createShotPreset(shot, seed = 7) {
     state.playerHp = 14;
     state.rivalHp = 0;
     state.scale = 10;
-    state.endReason = 'SCALE COLLAPSED (+10/10)';
-    state.lastLog = 'Grand Assayer collapsed! All 3 Rivals defeated in 6 rounds.';
+    state.endReason = 'RIVAL LAUNCHED (+10/10)';
+    state.lastLog = 'Flying Trapeze Ace launched sky-high! All 3 Rivals defeated in 6 rounds.';
     return state;
   }
 
@@ -318,8 +318,8 @@ export function createShotPreset(shot, seed = 7) {
     state.playerHp = 0;
     state.rivalHp = 9;
     state.scale = -10;
-    state.endReason = 'TIPPED OUT (-10/10)';
-    state.lastLog = 'Your passed Deadweight crushed the scale to -10/10!';
+    state.endReason = 'YOU LAUNCHED (-10/10)';
+    state.lastLog = 'Your passed Titan Weight slammed the plank and launched you to -10/10!';
     return state;
   }
 

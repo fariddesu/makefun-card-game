@@ -1,18 +1,19 @@
 :root {
-  --linen: #EAE0CC;
-  --linen-grid: #DDD1B8;
-  --paper: #FFFFFF;
-  --ink: #161922;
-  --ink-muted: #4C5262;
-  --vermilion: #D9381E;
-  --vermilion-soft: #FDECE8;
-  --cobalt: #1B56C6;
-  --cobalt-soft: #E8F0FD;
-  --brass: #C88A12;
-  --brass-soft: #FDF5DF;
-  --emerald: #1B7A43;
-  --shadow: 4px 4px 0 #161922;
-  --shadow-lg: 6px 6px 0 #161922;
+  --tent-cream: #FBF1D9;
+  --tent-stripe: #F4E2BC;
+  --paper: #FFFDF7;
+  --ink: #1B1410;
+  --ink-muted: #5A4B40;
+  --circus-red: #D62828;
+  --circus-red-soft: #FDEAEA;
+  --circus-teal: #0F8B8D;
+  --circus-teal-soft: #E2F6F6;
+  --circus-gold: #E09F1F;
+  --circus-gold-deep: #C97A0A;
+  --circus-gold-soft: #FEF4DC;
+  --emerald: #198754;
+  --shadow: 4px 4px 0 #1B1410;
+  --shadow-lg: 6px 6px 0 #1B1410;
 }
 
 * {
@@ -25,14 +26,40 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: var(--linen);
+  background-color: var(--tent-cream);
   background-image:
-    linear-gradient(to right, var(--linen-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--linen-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(ellipse 65% 48% at 24% 8%, rgba(255, 226, 130, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 65% 48% at 76% 8%, rgba(255, 226, 130, 0.55) 0%, transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(214, 40, 40, 0.045) 0px,
+      rgba(214, 40, 40, 0.045) 44px,
+      transparent 44px,
+      transparent 88px
+    );
   color: var(--ink);
   font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
   user-select: none;
+  position: relative;
+}
+
+/* Red-and-white Big-Top tent stripe valence along top edge */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--circus-red) 0px,
+    var(--circus-red) 28px,
+    var(--paper) 28px,
+    var(--paper) 56px
+  );
+  border-bottom: 3px solid var(--ink);
+  z-index: 20;
 }
 
 .app-shell {
@@ -40,11 +67,22 @@ html, body {
   height: 100vh;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 12px 18px 10px;
+  padding: 18px 18px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 7px;
+  position: relative;
+}
+
+.bunting-strip {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+  z-index: 15;
 }
 
 /* ---------- TOP HUD BAR ---------- */
@@ -52,13 +90,15 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   background: var(--paper);
   border: 3px solid var(--ink);
   box-shadow: var(--shadow);
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 6px 14px;
+  border-radius: 10px;
   flex-shrink: 0;
+  position: relative;
+  z-index: 10;
 }
 
 .brand-group {
@@ -68,20 +108,22 @@ html, body {
 }
 
 .brand-badge {
-  background: var(--ink);
+  background: var(--circus-red);
   color: var(--paper);
+  border: 2.5px solid var(--ink);
   font-weight: 900;
-  font-size: 18px;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
-  border-radius: 4px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  text-shadow: 1px 1px 0 var(--ink);
 }
 
 .rival-pill {
-  background: var(--cobalt-soft);
-  border: 2px solid var(--cobalt);
-  color: var(--cobalt);
-  font-weight: 800;
+  background: var(--circus-teal-soft);
+  border: 2px solid var(--circus-teal);
+  color: var(--circus-teal);
+  font-weight: 900;
   font-size: 13px;
   padding: 3px 10px;
   border-radius: 999px;
@@ -90,15 +132,15 @@ html, body {
 .hud-stats {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stat-chip {
-  background: var(--linen);
+  background: var(--circus-gold-soft);
   border: 2px solid var(--ink);
   border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 13px;
+  padding: 3px 9px;
+  font-size: 12.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -111,17 +153,17 @@ html, body {
 .hud-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .btn {
   cursor: pointer;
   font-family: inherit;
-  font-weight: 800;
-  font-size: 13px;
+  font-weight: 900;
+  font-size: 12.5px;
   border: 2.5px solid var(--ink);
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 7px;
+  padding: 5px 11px;
   background: var(--paper);
   color: var(--ink);
   box-shadow: 2px 2px 0 var(--ink);
@@ -144,21 +186,21 @@ html, body {
 }
 
 .btn-primary {
-  background: var(--vermilion);
+  background: var(--circus-red);
   color: var(--paper);
 }
 
-.btn-brass {
-  background: var(--brass);
-  color: var(--paper);
+.btn-gold {
+  background: var(--circus-gold);
+  color: var(--ink);
 }
 
 /* ---------- RIVAL & PLAYER ROWS ---------- */
 .table-row {
   display: grid;
-  grid-template-columns: 220px 1fr 220px;
+  grid-template-columns: 222px 1fr 222px;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .fighter-panel {
@@ -166,28 +208,52 @@ html, body {
   border: 3px solid var(--ink);
   box-shadow: var(--shadow);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 8px 11px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .fighter-panel.is-rival {
-  border-left: 8px solid var(--cobalt);
+  border-left: 8px solid var(--circus-teal);
 }
 
 .fighter-panel.is-player {
-  border-left: 8px solid var(--vermilion);
+  border-left: 8px solid var(--circus-red);
+}
+
+.fighter-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portrait-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--circus-gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.fighter-meta {
+  flex: 1;
+  min-width: 0;
 }
 
 .fighter-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
 }
 
 .fighter-role {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -195,8 +261,11 @@ html, body {
 }
 
 .fighter-name {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hp-row {
@@ -206,30 +275,30 @@ html, body {
 }
 
 .hp-big {
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .hp-big span {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
 .shield-tag {
-  background: var(--cobalt-soft);
-  border: 2px solid var(--cobalt);
-  color: var(--cobalt);
-  font-size: 12px;
+  background: var(--circus-teal-soft);
+  border: 2px solid var(--circus-teal);
+  color: var(--circus-teal);
+  font-size: 11.5px;
   font-weight: 900;
-  padding: 2px 7px;
+  padding: 1px 6px;
   border-radius: 5px;
 }
 
 .hp-track {
-  height: 12px;
-  background: var(--linen);
+  height: 11px;
+  background: var(--tent-cream);
   border: 2px solid var(--ink);
   border-radius: 999px;
   overflow: hidden;
@@ -240,25 +309,25 @@ html, body {
   transition: width 0.22s ease;
 }
 
-.hp-fill.rival { background: var(--cobalt); }
-.hp-fill.player { background: var(--vermilion); }
+.hp-fill.rival { background: var(--circus-teal); }
+.hp-fill.player { background: var(--circus-red); }
 
 /* ---------- RIVAL HAND (TOP) ---------- */
 .rival-hand {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
 }
 
 .card-back {
-  width: 138px;
-  height: 162px;
-  background: var(--cobalt);
+  width: 142px;
+  height: 158px;
+  background: var(--circus-teal);
   border: 3px solid var(--ink);
   border-radius: 10px;
   box-shadow: var(--shadow);
-  padding: 8px;
+  padding: 7px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -270,42 +339,48 @@ html, body {
 .card-back-inner {
   width: 100%;
   height: 100%;
-  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(255, 245, 210, 0.85);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.08) 0px,
-    rgba(255, 255, 255, 0.08) 6px,
-    transparent 6px,
-    transparent 12px
+    -45deg,
+    rgba(255, 255, 255, 0.11) 0px,
+    rgba(255, 255, 255, 0.11) 7px,
+    transparent 7px,
+    transparent 14px
   );
 }
 
-.card-back-mark {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
+.card-back-face {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--circus-gold-soft);
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .passed-badge {
-  background: var(--brass);
+  background: var(--circus-gold);
   color: var(--ink);
   border: 2px solid var(--ink);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
   padding: 2px 6px;
   border-radius: 4px;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .rival-card-face {
-  width: 152px;
-  height: 162px;
+  width: 156px;
+  height: 158px;
   background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 10px;
@@ -327,13 +402,13 @@ html, body {
   padding: 3px 4px;
 }
 
-/* ---------- SIDE INFO / PASS INDICATOR ---------- */
+/* ---------- SIDE HOOK PANEL ---------- */
 .hook-panel {
-  background: var(--brass-soft);
+  background: var(--circus-gold-soft);
   border: 3px solid var(--ink);
   box-shadow: var(--shadow);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 9px 11px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -341,41 +416,44 @@ html, body {
 
 .hook-badge {
   display: inline-block;
-  background: var(--vermilion);
+  background: var(--circus-red);
   color: var(--paper);
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: 4px;
+  letter-spacing: 0.04em;
+  padding: 4px 7px;
+  border-radius: 5px;
   border: 2px solid var(--ink);
   text-align: center;
 }
 
 .hook-text {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-/* ---------- CENTRAL BRASS BALANCE SCALE ---------- */
+/* ---------- GIANT CENTRAL BIG-TOP SEESAW ARENA ---------- */
 .scale-arena {
-  background: var(--paper);
-  border: 3px solid var(--ink);
+  background:
+    radial-gradient(ellipse 68% 92% at 38% 45%, #FFF8E6 0%, #F9E5B7 75%, #F2D391 100%);
+  border: 3.5px solid var(--ink);
   box-shadow: var(--shadow-lg);
-  border-radius: 12px;
-  padding: 10px 18px;
+  border-radius: 14px;
+  padding: 8px 14px;
   display: grid;
-  grid-template-columns: 1fr 270px;
+  grid-template-columns: 1fr 252px;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
 }
 
 .scale-visual-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .scale-header-strip {
@@ -383,50 +461,50 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .scale-end-label {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   padding: 3px 10px;
-  border-radius: 5px;
-  border: 2px solid var(--ink);
+  border-radius: 6px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .scale-end-label.left {
-  background: var(--cobalt-soft);
-  color: var(--cobalt);
+  background: var(--circus-teal);
+  color: var(--paper);
 }
 
 .scale-end-label.right {
-  background: var(--vermilion-soft);
-  color: var(--vermilion);
+  background: var(--circus-red);
+  color: var(--paper);
 }
 
 .scale-readout {
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 900;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
-  background: var(--brass-soft);
+  background: var(--paper);
   border: 3px solid var(--ink);
-  padding: 2px 14px;
-  border-radius: 8px;
-  box-shadow: 2px 2px 0 var(--ink);
+  padding: 2px 16px;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .scale-svg {
   width: 100%;
-  max-width: 680px;
-  height: 138px;
-  overflow: visible;
+  height: 158px;
+  display: block;
 }
 
 .scale-meter {
   width: 100%;
-  height: 16px;
-  background: var(--linen);
+  height: 15px;
+  background: var(--paper);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
   position: relative;
@@ -437,14 +515,14 @@ html, body {
 .meter-left {
   width: 50%;
   height: 100%;
-  background: rgba(27, 86, 198, 0.18);
-  border-right: 2px solid var(--ink);
+  background: rgba(15, 139, 141, 0.28);
+  border-right: 2.5px solid var(--ink);
 }
 
 .meter-right {
   width: 50%;
   height: 100%;
-  background: rgba(217, 56, 30, 0.18);
+  background: rgba(214, 40, 40, 0.28);
 }
 
 .meter-marker {
@@ -452,7 +530,7 @@ html, body {
   top: -2px;
   width: 16px;
   height: 16px;
-  background: var(--brass);
+  background: var(--circus-gold);
   border: 2.5px solid var(--ink);
   border-radius: 50%;
   transform: translateX(-50%);
@@ -460,17 +538,18 @@ html, body {
 }
 
 .turn-preview-box {
-  background: var(--linen);
-  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .preview-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -480,17 +559,17 @@ html, body {
 .preview-outcome {
   font-size: 15px;
   font-weight: 900;
-  color: var(--vermilion);
+  color: var(--circus-red);
   line-height: 1.25;
 }
 
 .preview-pass-warning {
-  background: var(--paper);
+  background: var(--circus-gold-soft);
   border: 2px solid var(--ink);
   border-radius: 6px;
   padding: 6px 8px;
-  font-size: 12.5px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -501,12 +580,12 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 14px;
+  gap: 13px;
 }
 
 .card {
-  width: 176px;
-  height: 224px;
+  width: 178px;
+  height: 222px;
   background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 12px;
@@ -529,89 +608,100 @@ html, body {
 }
 
 .card.is-staged {
-  transform: translateY(-14px);
-  box-shadow: 0 0 0 4px var(--vermilion), 6px 10px 0 var(--ink);
+  transform: translateY(-13px);
+  box-shadow: 0 0 0 4px var(--circus-red), 6px 10px 0 var(--ink);
 }
 
 .card.is-locked-out {
-  opacity: 0.96;
+  opacity: 0.98;
 }
 
 .card-banner {
-  padding: 6px 10px;
+  padding: 5px 9px;
   color: var(--paper);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-weight: 900;
-  font-size: 13px;
+  font-size: 12px;
   border-bottom: 2.5px solid var(--ink);
+  letter-spacing: 0.03em;
 }
 
 .suit-left {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .cost-pill {
   background: var(--ink);
-  color: var(--paper);
-  font-size: 11px;
+  color: #FFE082;
+  font-size: 10.5px;
   font-weight: 900;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .card-body {
-  padding: 8px 10px;
+  padding: 5px 8px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   flex: 1;
 }
 
+.card-art {
+  width: 72px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .card-name {
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 900;
   color: var(--ink);
+  line-height: 1.1;
 }
 
 .card-key-hint {
   position: absolute;
-  top: 40px;
-  left: 8px;
+  top: 34px;
+  left: 7px;
   font-size: 11px;
   font-weight: 900;
   color: var(--ink-muted);
-  border: 1.5px solid var(--ink-muted);
+  background: var(--tent-cream);
+  border: 1.5px solid var(--ink);
   border-radius: 4px;
   padding: 0 4px;
 }
 
 .card-hero-stat {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 900;
-  line-height: 1.05;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .card-sub-stats {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 .mini-pill {
-  font-size: 12px;
-  font-weight: 800;
-  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
   border-radius: 4px;
   border: 1.5px solid var(--ink);
-  background: var(--linen);
+  background: var(--tent-cream);
 }
 
 .card-footer {
@@ -619,30 +709,25 @@ html, body {
   font-size: 11px;
   font-weight: 900;
   text-align: center;
-  border-top: 2px solid var(--ink);
+  border-top: 2.5px solid var(--ink);
   letter-spacing: 0.04em;
 }
 
 .card-footer.staged {
-  background: var(--vermilion);
+  background: var(--circus-red);
   color: var(--paper);
 }
 
 .card-footer.passes {
-  background: var(--brass-soft);
+  background: var(--circus-gold-soft);
   color: var(--ink);
-}
-
-.card-footer.from-rival {
-  background: var(--cobalt-soft);
-  color: var(--cobalt);
 }
 
 /* ---------- LOCK TURN CONTROL PANEL ---------- */
 .turn-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .lock-btn {
@@ -660,8 +745,8 @@ html, body {
   color: var(--paper);
   border: 2px solid var(--ink);
   border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 12px;
+  padding: 4px 7px;
+  font-size: 11.5px;
   font-weight: 900;
   text-align: center;
 }
@@ -670,120 +755,150 @@ html, body {
 .log-strip {
   background: var(--paper);
   border: 2.5px solid var(--ink);
-  border-radius: 6px;
-  padding: 5px 12px;
+  border-radius: 7px;
+  padding: 4px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
 .key-hints {
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
 }
 
 /* ---------- TITLE & END OVERLAYS ---------- */
 .screen-card {
   margin: auto;
-  width: min(860px, 95vw);
-  background: var(--paper);
+  width: min(920px, 95vw);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 35%, #FFFDF7 0%, #FDF2D6 100%);
   border: 4px solid var(--ink);
   box-shadow: 10px 10px 0 var(--ink);
-  border-radius: 14px;
-  padding: 28px 34px;
+  border-radius: 16px;
+  padding: 20px 30px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--circus-red) 0px,
+    var(--circus-red) 32px,
+    var(--paper) 32px,
+    var(--paper) 64px
+  );
+  border-bottom: 3px solid var(--ink);
 }
 
 .title-kicker {
-  background: var(--brass);
+  margin-top: 8px;
+  background: var(--circus-gold);
   color: var(--ink);
   border: 2.5px solid var(--ink);
   padding: 4px 14px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
 
 .title-h1 {
-  font-size: 56px;
+  font-size: 52px;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   line-height: 1;
+  color: var(--circus-red);
+  text-shadow: 3px 3px 0 var(--ink);
+  -webkit-text-stroke: 1.5px var(--ink);
 }
 
 .title-sub {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  color: var(--ink-muted);
-  max-width: 720px;
+  color: var(--ink);
+  max-width: 780px;
 }
 
 .scope-row {
   display: flex;
-  gap: 10px;
+  gap: 9px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 .scope-pill {
-  background: var(--linen);
+  background: var(--paper);
   border: 2.5px solid var(--ink);
-  padding: 5px 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px 13px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
 }
 
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 11px;
   width: 100%;
   text-align: left;
 }
 
 .rule-box {
-  background: var(--linen);
+  background: var(--paper);
   border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   border-radius: 10px;
-  padding: 12px;
+  padding: 10px 12px;
 }
 
 .rule-box h3 {
   font-size: 14px;
   font-weight: 900;
   margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .rule-box p {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--ink-muted);
 }
 
 .cta-big {
   font-size: 20px;
-  padding: 12px 32px;
+  padding: 11px 32px;
   border-width: 3px;
   box-shadow: var(--shadow);
 }
 
 .end-banner {
-  font-size: 16px;
+  margin-top: 8px;
+  font-size: 15.5px;
   font-weight: 900;
-  padding: 6px 16px;
+  padding: 6px 18px;
   border: 2.5px solid var(--ink);
   border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .end-banner.win {
@@ -792,7 +907,7 @@ html, body {
 }
 
 .end-banner.loss {
-  background: var(--vermilion);
+  background: var(--circus-red);
   color: var(--paper);
 }
 
@@ -801,18 +916,21 @@ html, body {
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .end-stat {
-  background: var(--linen);
+  background: var(--paper);
   border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   border-radius: 10px;
-  padding: 10px;
+  padding: 9px;
 }
 
 .end-stat-label {
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11.5px;
+  font-weight: 900;
   color: var(--ink-muted);
 }
 
@@ -826,7 +944,7 @@ html, body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(22, 25, 34, 0.58);
+  background: rgba(27, 20, 16, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;

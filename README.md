@@ -1,8 +1,12 @@
 # COUNTERWEIGHT
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/fariddesu/makefun-card-game/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/fariddesu/makefun-card-game/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
 **Tip the Brass Scale, Pass What You Hold · 24 Cards · 3 Rivals · ±10 Scale**
 
-An original offline HTML5 card duel built for the make.fun `$100 Best Card Game` bounty (`best-card-game-20261218-0000`).
+An original offline HTML5 card duel built for the [make.fun $100 Best Card Game bounty](https://make.fun/bounty/best-card-game-20261218-0000) (`best-card-game-20261218-0000`).
 
 ## Hook & Rules
 
